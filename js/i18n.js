@@ -165,6 +165,11 @@
       contact_submit: 'Send message',
       contact_thanks: 'Thank you — we’ll get back to you soon.',
       branches_map_caption: 'Service area · Dhaka',
+      theme_label: 'Color theme',
+      theme_orange: 'Sunset Orange',
+      theme_ocean: 'Ocean Teal',
+      theme_forest: 'Forest Green',
+      theme_berry: 'Berry Rose',
     },
     bn: {
       phone: '+৮৮০ ১৭১২ ৩৪৫৬৭৮',
@@ -331,6 +336,11 @@
       contact_submit: 'বার্তা পাঠান',
       contact_thanks: 'ধন্যবাদ — শীঘ্রই জবাব দেব।',
       branches_map_caption: 'সেবার এলাকা · ঢাকা',
+      theme_label: 'রঙের থিম',
+      theme_orange: 'সানসেট অরেঞ্জ',
+      theme_ocean: 'ওশান টিল',
+      theme_forest: 'ফরেস্ট গ্রিন',
+      theme_berry: 'বেরি রোজ',
     },
   };
 

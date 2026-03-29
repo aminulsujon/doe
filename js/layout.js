@@ -44,6 +44,13 @@
           <input type="text" name="q" id="searchInput" placeholder="Search burger, lunch box..." class="pl-9 pr-3 py-1 rounded-full border border-orange-200 bg-white w-40 md:w-56 focus:outline-none focus:ring-2 focus:ring-orange-400 text-sm">
           <button type="submit" class="absolute left-3 top-2 text-orange-400 text-sm p-0 border-0 bg-transparent cursor-pointer" aria-label="Search"><i class="fas fa-search"></i></button>
         </form>
+        <label class="sr-only" for="themeSelect" data-i18n="theme_label">Color theme</label>
+        <select id="themeSelect" class="bg-white border border-orange-300 text-orange-700 rounded-full text-xs font-medium pl-2 pr-2 py-1 max-w-[10rem] focus:outline-none focus:ring-2 focus:ring-orange-400 cursor-pointer shadow-sm" title="Theme">
+          <option value="orange" data-i18n="theme_orange">Sunset Orange</option>
+          <option value="ocean" data-i18n="theme_ocean">Ocean Teal</option>
+          <option value="forest" data-i18n="theme_forest">Forest Green</option>
+          <option value="berry" data-i18n="theme_berry">Berry Rose</option>
+        </select>
         <button type="button" id="langToggle" class="bg-white border border-orange-300 text-orange-600 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1 shadow-sm hover:bg-orange-50 transition">
           <i class="fas fa-globe"></i> <span id="langBtnText">EN</span>
         </button>

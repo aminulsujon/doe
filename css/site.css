@@ -17,13 +17,13 @@
   box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2);
 }
 .btn-gradient-primary {
-  background: linear-gradient(95deg, #f97316, #ea580c);
+  background: linear-gradient(95deg, var(--de-500, #f97316), var(--de-600, #ea580c));
   transition: all 0.2s ease;
 }
 .btn-gradient-primary:hover {
-  background: linear-gradient(95deg, #ea580c, #f97316);
+  background: linear-gradient(95deg, var(--de-600, #ea580c), var(--de-500, #f97316));
   transform: scale(1.03);
-  box-shadow: 0 10px 20px -5px rgba(234,88,12,0.4);
+  box-shadow: 0 10px 20px -5px color-mix(in srgb, var(--de-500, #f97316) 40%, transparent);
 }
 .btn-outline-white {
   transition: all 0.2s;
@@ -33,11 +33,11 @@
   transform: translateY(-2px);
 }
 .lunch-box-card {
-  background: linear-gradient(145deg, #ffffff, #fff7ed);
+  background: linear-gradient(145deg, #ffffff, var(--de-50, #fff7ed));
   transition: all 0.3s;
 }
 .lunch-box-card:hover {
-  background: linear-gradient(145deg, #fff7ed, #ffffff);
+  background: linear-gradient(145deg, var(--de-50, #fff7ed), #ffffff);
   transform: translateY(-5px);
 }
 @keyframes float {
@@ -55,7 +55,7 @@
   background: #f1f1f1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #f97316;
+  background: var(--de-500, #f97316);
   border-radius: 10px;
 }
 .mobile-menu {
@@ -112,7 +112,7 @@
   height: 6px;
 }
 .reviews-track::-webkit-scrollbar-thumb {
-  background: #fb923c;
+  background: var(--de-400, #fb923c);
   border-radius: 9999px;
 }
 .review-card-snap {
@@ -142,10 +142,10 @@
 .doe-surface {
   background: #fff;
   border-radius: 1rem;
-  border: 1px solid #ffedd5;
+  border: 1px solid var(--de-100, #ffedd5);
   box-shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
 }
 .doe-page-hero {
-  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-  border-bottom: 1px solid #fed7aa;
+  background: linear-gradient(135deg, var(--de-50, #fff7ed) 0%, var(--de-100, #ffedd5) 100%);
+  border-bottom: 1px solid var(--de-200, #fed7aa);
 }

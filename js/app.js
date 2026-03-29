@@ -36,6 +36,10 @@
 
     syncCartBadges();
     window.DayoffCart.onChange(() => syncCartBadges());
+
+    if (window.DayoffTheme && typeof window.DayoffTheme.bind === 'function') {
+      window.DayoffTheme.bind();
+    }
   }
 
   function wireHomeMenuCards() {
