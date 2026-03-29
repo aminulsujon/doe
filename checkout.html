@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Dayoff Express</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-grow w-full">
+    <div id="page-hero"></div>
+    <section class="pb-16">
+      <div class="container mx-auto px-4 max-w-xl">
+        <div id="checkout-guard" class="hidden doe-surface p-8 text-center">
+          <p class="text-gray-600 mb-4" data-i18n="empty_cart">Your cart is empty.</p>
+          <a href="categories.html" class="btn-gradient-primary inline-block text-white px-8 py-3 rounded-full font-bold" data-i18n="browse_menu">Browse menu</a>
+        </div>
+        <form id="checkout-form" class="doe-surface p-6 md:p-8 space-y-4 hidden">
+          <div>
+            <label class="block text-sm font-medium mb-1" data-i18n="customer_name">Full name</label>
+            <input name="name" required class="w-full border border-orange-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" data-i18n="customer_phone">Phone</label>
+            <input name="phone" type="tel" required class="w-full border border-orange-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" data-i18n="customer_address">Delivery address</label>
+            <textarea name="address" rows="3" required class="w-full border border-orange-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" data-i18n="payment_method">Payment method</label>
+            <select name="payment" class="w-full border border-orange-200 rounded-xl px-3 py-2 bg-white outline-none focus:ring-2 focus:ring-orange-400">
+              <option value="cod" data-i18n="pay_cod">Cash on delivery</option>
+              <option value="online" data-i18n="pay_online">Online (demo)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" data-i18n="order_notes">Order notes</label>
+            <textarea name="notes" rows="2" class="w-full border border-orange-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"></textarea>
+          </div>
+          <div class="border-t border-orange-100 pt-4 space-y-1 text-sm">
+            <div class="flex justify-between"><span data-i18n="subtotal">Subtotal</span><span id="co-sub"></span></div>
+            <div class="flex justify-between text-gray-600"><span data-i18n="delivery_fee">Delivery</span><span id="co-del"></span></div>
+            <div class="flex justify-between font-bold text-base pt-2"><span data-i18n="total">Total</span><span id="co-tot"></span></div>
+          </div>
+          <button type="submit" class="w-full btn-gradient-primary text-white py-3 rounded-full font-bold" data-i18n="place_order">Place order</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    DayoffApp.startBrowse('cart');
+    DayoffApp.injectPageHero('page_checkout_title', 'page_checkout_sub');
+
+    const THRESHOLD = 399;
+    const DELIVERY = 40;
+
+    function money(n) {
+      return '৳' + (Math.round(n * 100) / 100);
+    }
+
+    function updateTotals() {
+      const sub = window.DayoffCart.getSubtotal();
+      const del = sub >= THRESHOLD || sub === 0 ? 0 : DELIVERY;
+      document.getElementById('co-sub').textContent = money(sub);
+      document.getElementById('co-del').textContent = money(del);
+      document.getElementById('co-tot').textContent = money(sub + del);
+    }
+
+    function toggleForm() {
+      const has = window.DayoffCart.getItems().length > 0;
+      document.getElementById('checkout-guard').classList.toggle('hidden', has);
+      document.getElementById('checkout-form').classList.toggle('hidden', !has);
+      if (has) updateTotals();
+      DayoffI18n.applyLanguage(DayoffI18n.getLang());
+    }
+
+    toggleForm();
+    window.DayoffCart.onChange(() => toggleForm());
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const sub = window.DayoffCart.getSubtotal();
+      const del = sub >= THRESHOLD ? 0 : DELIVERY;
+      const order = {
+        ref: 'DE-' + Date.now(),
+        items: window.DayoffCart.getItems(),
+        subtotal: sub,
+        delivery: del,
+        total: sub + del,
+        customer: {
+          name: fd.get('name'),
+          phone: fd.get('phone'),
+          address: fd.get('address'),
+        },
+        payment: fd.get('payment'),
+        notes: fd.get('notes'),
+        at: new Date().toISOString(),
+      };
+      localStorage.setItem('dayoff_last_order', JSON.stringify(order));
+      window.DayoffCart.clear();
+      window.location.href = 'order.html';
+    });
+  </script>
+</body>
+</html>

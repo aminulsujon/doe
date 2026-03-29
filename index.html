@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dayoff Express | Fast Food & Office Lunch Box | Dhaka</title>
+  <!-- Tailwind CSS + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <div id="site-header"></div>
+
+  <main class="flex-grow w-full">
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-bg-gradient py-20 md:py-28 text-white">
+    <div class="container mx-auto px-4 text-center md:text-left md:flex md:items-center md:justify-between">
+      <div class="md:w-1/2 space-y-5">
+        <div class="inline-block bg-orange-500/20 backdrop-blur-sm rounded-full px-4 py-1 text-sm font-semibold border border-orange-300/40">
+          <i class="fas fa-bolt text-yellow-300 mr-1"></i> <span data-i18n="hero_badge">Fast Delivery • 30 min</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-heading font-extrabold leading-tight">
+          <span data-i18n="hero_title1">Craving a</span> <span class="text-orange-300" data-i18n="hero_title2">Dayoff</span>?<br>
+          <span data-i18n="hero_title3">We’ve got you!</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-100 max-w-lg" data-i18n="hero_desc">Juicy burgers, crispy fries, and wholesome office lunch boxes delivered hot to your desk or doorstep in Dhaka.</p>
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="categories.html" class="btn-gradient-primary px-8 py-3 rounded-full text-lg font-bold shadow-lg ripple-btn flex items-center gap-2">
+            <i class="fas fa-hamburger"></i> <span data-i18n="hero_btn_fastfood">Order Fast Food</span>
+          </a>
+          <a href="category.html?cat=lunch-box" class="bg-transparent border-2 border-white px-8 py-3 rounded-full text-lg font-semibold btn-outline-white inline-flex items-center">
+            <i class="fas fa-box-open mr-2"></i> <span data-i18n="hero_btn_lunchbox">Lunch Box Plan</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-5 pt-5 text-sm">
+          <div><i class="fas fa-star text-yellow-400"></i> <span data-i18n="hero_rating">4.9 (2k+ ratings)</span></div>
+          <div><i class="fas fa-motorcycle"></i> <span data-i18n="hero_free_delivery">Free delivery above ৳399</span></div>
+        </div>
+      </div>
+      <div class="md:w-1/2 flex justify-center mt-10 md:mt-0 float-animation">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="burger" class="rounded-3xl shadow-2xl w-80 md:w-full max-w-md border-4 border-white/30">
+          <div class="absolute -bottom-5 -left-5 bg-white rounded-full p-2 shadow-lg">
+            <i class="fas fa-phone-alt text-orange-500 text-2xl"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fast Food Highlights Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-orange-500 font-semibold uppercase tracking-wide text-sm" data-i18n="fastfood_badge">Crispy & Juicy</span>
+        <h2 class="text-3xl md:text-4xl font-heading font-bold mt-2" data-i18n="fastfood_title">Popular Fast Food</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-orange-400 to-orange-600 mx-auto mt-3 rounded-full"></div>
+        <p class="text-gray-600 mt-4" data-i18n="fastfood_desc">Satisfy your cravings with our signature burgers, crispy chicken, and more.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="menu-card bg-white rounded-2xl shadow-md overflow-hidden border border-orange-100" data-product-id="double-cheeseburger">
+          <div class="h-52 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Double Cheeseburger" class="h-44 object-contain">
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="text-xl font-bold">Double Cheeseburger</h3>
+                <p class="text-orange-500 font-bold text-lg">৳320</p>
+              </div>
+              <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full" data-i18n="bestseller">Bestseller</span>
+            </div>
+            <p class="text-gray-500 text-sm mt-2" data-i18n="double_burger_desc">Two flame-grilled beef patties, cheese, fresh lettuce & special sauce.</p>
+            <div class="mt-4 flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <button class="w-8 h-8 rounded-full bg-gray-100 hover:bg-orange-100 transition decrement">-</button>
+                <span class="font-semibold qty">1</span>
+                <button class="w-8 h-8 rounded-full bg-orange-500 text-white hover:bg-orange-600 transition increment">+</button>
+              </div>
+              <button class="btn-gradient-primary text-white px-4 py-2 rounded-full text-sm font-semibold add-to-cart" data-i18n="add_to_cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="menu-card bg-white rounded-2xl shadow-md overflow-hidden border border-orange-100" data-product-id="crispy-chicken-burger">
+          <div class="h-52 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Crispy Chicken Burger" class="h-44 object-contain">
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold">Crispy Chicken Burger</h3>
+            <p class="text-orange-500 font-bold text-lg">৳280</p>
+            <p class="text-gray-500 text-sm mt-2" data-i18n="crispy_chicken_desc">Crunchy chicken fillet, coleslaw, and spicy mayo in a brioche bun.</p>
+            <div class="mt-4 flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <button class="w-8 h-8 rounded-full bg-gray-100 hover:bg-orange-100 transition decrement">-</button>
+                <span class="font-semibold qty">1</span>
+                <button class="w-8 h-8 rounded-full bg-orange-500 text-white hover:bg-orange-600 transition increment">+</button>
+              </div>
+              <button class="btn-gradient-primary text-white px-4 py-2 rounded-full text-sm font-semibold add-to-cart" data-i18n="add_to_cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="menu-card bg-white rounded-2xl shadow-md overflow-hidden border border-orange-100" data-product-id="loaded-cheese-fries">
+          <div class="h-52 bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1603064752734-4c48eff53d05?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Loaded Fries" class="h-44 object-contain">
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold">Loaded Cheese Fries</h3>
+            <p class="text-orange-500 font-bold text-lg">৳190</p>
+            <p class="text-gray-500 text-sm mt-2" data-i18n="loaded_fries_desc">Golden fries topped with cheddar, bacon bits, and jalapeños.</p>
+            <div class="mt-4 flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <button class="w-8 h-8 rounded-full bg-gray-100 hover:bg-orange-100 transition decrement">-</button>
+                <span class="font-semibold qty">1</span>
+                <button class="w-8 h-8 rounded-full bg-orange-500 text-white hover:bg-orange-600 transition increment">+</button>
+              </div>
+              <button class="btn-gradient-primary text-white px-4 py-2 rounded-full text-sm font-semibold add-to-cart" data-i18n="add_to_cart">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-12">
+        <a href="categories.html" class="inline-block border-2 border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-white px-8 py-3 rounded-full font-bold transition-all duration-300" data-i18n="view_full_menu">View Full Fast Food Menu →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Office Lunch Box Section -->
+  <section class="py-16 bg-gradient-to-br from-orange-50 to-amber-50">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col lg:flex-row items-center gap-12">
+        <div class="lg:w-1/2 space-y-6">
+          <div class="inline-block bg-orange-200 text-orange-800 px-4 py-1 rounded-full text-sm font-semibold">
+            <i class="fas fa-briefcase mr-1"></i> <span data-i18n="office_special">Office Special</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-800">
+            <span data-i18n="lunchbox_title1">Power Your Workday</span><br> 
+            <span data-i18n="lunchbox_title2">with <span class="text-orange-500">Dayoff Lunch Box</span></span>
+          </h2>
+          <p class="text-gray-600" data-i18n="lunchbox_desc">Balanced, nutritious, and delicious meals delivered fresh to your office. Choose from 10+ combos, customise your sides, and enjoy a hassle-free lunch break.</p>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-orange-500 text-xl"></i> <span data-i18n="lunchbox_feature1">Freshly prepared every morning</span></li>
+            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-orange-500 text-xl"></i> <span data-i18n="lunchbox_feature2">Weekly subscription & bulk orders</span></li>
+            <li class="flex items-center gap-3"><i class="fas fa-check-circle text-orange-500 text-xl"></i> <span data-i18n="lunchbox_feature3">Free delivery for 5+ boxes</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button class="btn-gradient-primary px-7 py-3 rounded-full font-bold shadow-md" data-i18n="order_lunchbox_btn">Order Lunch Box →</button>
+            <button class="border border-orange-500 text-orange-600 bg-white px-7 py-3 rounded-full font-bold hover:bg-orange-50 transition" data-i18n="corporate_plans">Corporate Plans</button>
+          </div>
+        </div>
+        <div class="lg:w-1/2 grid grid-cols-2 gap-5">
+          <div class="lunch-box-card p-4 rounded-2xl shadow-lg text-center">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="lunch box 1" class="rounded-xl h-32 w-full object-cover mb-3">
+            <h3 class="font-bold">Grilled Chicken Box</h3>
+            <p class="text-sm text-gray-500">Rice, veggies, grilled chicken</p>
+            <p class="text-orange-600 font-bold mt-1">৳250</p>
+          </div>
+          <div class="lunch-box-card p-4 rounded-2xl shadow-lg text-center">
+            <img src="https://images.unsplash.com/photo-1551326844-4df70f78d0c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="lunch box 2" class="rounded-xl h-32 w-full object-cover mb-3">
+            <h3 class="font-bold">Veg Delight Box</h3>
+            <p class="text-sm text-gray-500">Pulao, mixed veg, curd</p>
+            <p class="text-orange-600 font-bold mt-1">৳210</p>
+          </div>
+          <div class="lunch-box-card p-4 rounded-2xl shadow-lg text-center">
+            <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="lunch box 3" class="rounded-xl h-32 w-full object-cover mb-3">
+            <h3 class="font-bold">Beef Bhuna Box</h3>
+            <p class="text-sm text-gray-500">Steamed rice, beef, salad</p>
+            <p class="text-orange-600 font-bold mt-1">৳320</p>
+          </div>
+          <div class="lunch-box-card p-4 rounded-2xl shadow-lg text-center">
+            <img src="https://images.unsplash.com/photo-1540914124281-342587941389?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="lunch box 4" class="rounded-xl h-32 w-full object-cover mb-3">
+            <h3 class="font-bold">Fish Curry Box</h3>
+            <p class="text-sm text-gray-500">Rice, rui curry, bhorta</p>
+            <p class="text-orange-600 font-bold mt-1">৳280</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Menu & Prices -->
+  <section id="menu" class="py-16 bg-white border-t border-orange-100">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-orange-500 font-semibold uppercase tracking-wide text-sm" data-i18n="menu_badge">Full Menu</span>
+        <h2 class="text-3xl md:text-4xl font-heading font-bold mt-2" data-i18n="menu_title">Menu & Prices</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-orange-400 to-orange-600 mx-auto mt-3 rounded-full"></div>
+        <p class="text-gray-600 mt-4" data-i18n="menu_desc">Everything we serve — pick your favorites. Prices in BDT (৳).</p>
+      </div>
+
+      <div class="space-y-12 max-w-5xl mx-auto">
+        <!-- Burgers -->
+        <div>
+          <h3 class="font-heading text-xl font-bold text-gray-800 flex items-center gap-2 mb-4">
+            <i class="fas fa-hamburger text-orange-500"></i> <span data-i18n="menu_cat_burgers">Burgers</span>
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_double_cheese">Double Cheeseburger</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳320</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_crispy_chicken">Crispy Chicken Burger</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳280</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_zinger">Spicy Zinger Burger</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳300</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_veggie">Veggie Supreme Burger</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳240</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chicken & sides -->
+        <div>
+          <h3 class="font-heading text-xl font-bold text-gray-800 flex items-center gap-2 mb-4">
+            <i class="fas fa-drumstick-bite text-orange-500"></i> <span data-i18n="menu_cat_chicken">Chicken & Snacks</span>
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_wings">Hot Wings (6 pc)</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳220</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_nuggets">Chicken Nuggets (8 pc)</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳180</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_loaded_fries">Loaded Cheese Fries</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳190</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_fries">Regular Fries</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳120</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition sm:col-span-2">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_rings">Onion Rings</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳150</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drinks -->
+        <div>
+          <h3 class="font-heading text-xl font-bold text-gray-800 flex items-center gap-2 mb-4">
+            <i class="fas fa-glass-whiskey text-orange-500"></i> <span data-i18n="menu_cat_drinks">Drinks</span>
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_soft_drink">Soft Drink (Pepsi / Coke)</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳80</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_juice">Fresh Juice</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳120</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lunch boxes -->
+        <div>
+          <h3 class="font-heading text-xl font-bold text-gray-800 flex items-center gap-2 mb-4">
+            <i class="fas fa-box-open text-orange-500"></i> <span data-i18n="menu_cat_lunch">Office Lunch Box</span>
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_lb_grilled">Grilled Chicken Box</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳250</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_lb_veg">Veg Delight Box</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳210</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_lb_beef">Beef Bhuna Box</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳320</span>
+            </div>
+            <div class="menu-price-card flex justify-between items-center gap-4 p-4 rounded-xl border border-orange-100 bg-gradient-to-r from-white to-orange-50/50 shadow-sm hover:shadow-md transition">
+              <span class="font-medium text-gray-800" data-i18n="menu_item_lb_fish">Fish Curry Box</span>
+              <span class="text-orange-600 font-bold whitespace-nowrap">৳280</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hygiene & Healthy Cooking Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="bg-green-100 text-green-700 px-4 py-1 rounded-full text-sm font-semibold"><i class="fas fa-leaf mr-1"></i> <span data-i18n="hygiene_badge">Pure & Healthy</span></span>
+          <h2 class="text-3xl md:text-4xl font-heading font-bold mt-4" data-i18n="hygiene_title">Cooked with Care & Quality</h2>
+          <div class="w-24 h-1 bg-gradient-to-r from-green-400 to-green-600 mx-auto mt-3 rounded-full"></div>
+          <p class="text-gray-600 max-w-2xl mx-auto mt-4" data-i18n="hygiene_desc">We believe great taste starts with the right ingredients. That’s why we never compromise on hygiene and use only premium cooking mediums.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-6">
+            <div class="flex gap-5 p-4 rounded-2xl bg-orange-50 transition hover:shadow-md">
+              <div class="text-4xl text-orange-500"><i class="fas fa-hand-sparkles hygiene-icon"></i></div>
+              <div>
+                <h3 class="font-bold text-xl" data-i18n="hygiene_point1_title">Top-Notch Hygiene</h3>
+                <p class="text-gray-600" data-i18n="hygiene_point1_desc">Kitchen sanitized daily, staff wear full protective gear, and ingredients are sourced from certified vendors. Every order is prepared in a spotless environment.</p>
+              </div>
+            </div>
+            <div class="flex gap-5 p-4 rounded-2xl bg-amber-50 transition hover:shadow-md">
+              <div class="text-4xl text-amber-600"><i class="fas fa-egg hygiene-icon"></i></div>
+              <div>
+                <h3 class="font-bold text-xl" data-i18n="hygiene_point2_title">100% Pure Ghee</h3>
+                <p class="text-gray-600" data-i18n="hygiene_point2_desc">We use only high-quality, authentic desi ghee for our biryani, parathas, and rich curries – giving you that traditional aroma and taste.</p>
+              </div>
+            </div>
+            <div class="flex gap-5 p-4 rounded-2xl bg-green-50 transition hover:shadow-md">
+              <div class="text-4xl text-green-600"><i class="fas fa-oil-can hygiene-icon"></i></div>
+              <div>
+                <h3 class="font-bold text-xl" data-i18n="hygiene_point3_title">Rice Bran Oil – Heart Friendly</h3>
+                <p class="text-gray-600" data-i18n="hygiene_point3_desc">All deep-fried items and everyday cooking are done in cholesterol-free rice bran oil, which is rich in antioxidants and lighter on the stomach.</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthy cooking ingredients" class="rounded-2xl shadow-2xl border-4 border-white">
+            <div class="absolute -bottom-4 -left-4 bg-white p-2 rounded-full shadow-lg">
+              <i class="fas fa-check-circle text-green-500 text-3xl"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-6 text-center">
+          <p class="text-gray-700 font-medium" data-i18n="hygiene_quote"><i class="fas fa-quote-left text-green-500 mr-2"></i> We believe you deserve food that’s not just tasty but also made with ingredients that respect your health. <span class="font-bold">Dayoff Express – Clean, Pure, Delicious.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Combo / Special Offer -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-600 to-orange-400 p-8 md:p-12 text-white shadow-2xl">
+        <div class="absolute top-0 right-0 opacity-20">
+          <i class="fas fa-hamburger text-9xl"></i>
+        </div>
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div>
+            <span class="text-3xl font-black" data-i18n="combo_title">🔥 Weekend Special Combo</span>
+            <p class="text-xl mt-1" data-i18n="combo_items">Double Cheeseburger + Large Fries + Pepsi</p>
+            <p class="text-2xl font-bold mt-2"><span class="line-through text-orange-200">৳590</span> <span class="text-yellow-200" data-i18n="combo_price"> ৳450</span> <span data-i18n="combo_only">only!</span></p>
+            <button class="bg-white text-orange-600 px-6 py-2 rounded-full font-bold mt-4 shadow-lg hover:scale-105 transition-transform" data-i18n="grab_deal">Grab Deal →</button>
+          </div>
+          <div class="animate-bounce">
+            <i class="fas fa-tag text-7xl"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery: Photos & Videos -->
+  <section id="gallery" class="py-16 bg-gradient-to-b from-orange-50/80 to-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-orange-500 font-semibold uppercase tracking-wide text-sm" data-i18n="gallery_badge">Behind the scenes</span>
+        <h2 class="text-3xl md:text-4xl font-heading font-bold mt-2" data-i18n="gallery_title">Gallery</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-orange-400 to-orange-600 mx-auto mt-3 rounded-full"></div>
+        <p class="text-gray-600 mt-4" data-i18n="gallery_desc">Photos from our kitchen and outlets — plus short clips of our food in action.</p>
+      </div>
+
+      <h3 class="font-heading text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+        <i class="fas fa-image text-orange-500"></i> <span data-i18n="gallery_photos_title">Photos</span>
+      </h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-12">
+        <a href="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-2xl shadow-md ring-1 ring-orange-100">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Fresh pizza and sides" class="gallery-photo w-full h-full transition duration-300 group-hover:scale-105">
+        </a>
+        <a href="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-2xl shadow-md ring-1 ring-orange-100 md:row-span-1">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Grilled dishes" class="gallery-photo w-full h-full transition duration-300 group-hover:scale-105">
+        </a>
+        <a href="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-2xl shadow-md ring-1 ring-orange-100 col-span-2 md:col-span-1">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Food spread" class="gallery-photo w-full h-full transition duration-300 group-hover:scale-105">
+        </a>
+        <a href="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-2xl shadow-md ring-1 ring-orange-100">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80" alt="Healthy bowl" class="gallery-photo w-full h-full transition duration-300 group-hover:scale-105">
+        </a>
+        <a href="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-2xl shadow-md ring-1 ring-orange-100">
+          <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80" alt="Pancakes breakfast" class="gallery-photo w-full h-full transition duration-300 group-hover:scale-105">
+        </a>
+        <a href="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=1200&q=80" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-2xl shadow-md ring-1 ring-orange-100">
+          <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=80" alt="Cooking ingredients" class="gallery-photo w-full h-full transition duration-300 group-hover:scale-105">
+        </a>
+      </div>
+
+      <h3 class="font-heading text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+        <i class="fas fa-video text-orange-500"></i> <span data-i18n="gallery_videos_title">Videos</span>
+      </h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl overflow-hidden shadow-lg ring-1 ring-orange-100 bg-black">
+          <div class="aspect-video w-full">
+            <video class="w-full h-full object-cover" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1556910096-6f5e72db6803?auto=format&fit=crop&w=1280&q=80" title="Food preparation">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="text-sm text-gray-600 bg-white px-4 py-3" data-i18n="gallery_video1_caption">Kitchen & prep highlights</p>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-lg ring-1 ring-orange-100 bg-black">
+          <div class="aspect-video w-full">
+            <video class="w-full h-full object-cover" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1280&q=80" title="Burger and fries">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="text-sm text-gray-600 bg-white px-4 py-3" data-i18n="gallery_video2_caption">Burgers, fries & more</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="reviews" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold" data-i18n="testimonials_title">What Our Customers Say</h2>
+      <div class="w-24 h-1 bg-orange-400 mx-auto mt-2 mb-10 rounded-full"></div>
+      <p class="text-sm text-gray-500 -mt-6 mb-8 md:hidden" data-i18n="reviews_scroll_hint">Swipe sideways to see more reviews</p>
+      <div class="reviews-track text-left md:text-center">
+        <div class="review-card-snap bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+          <div class="flex text-yellow-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-gray-600 italic" data-i18n="testimonial1_text">“Best burger in Dhaka! The office lunch box is super convenient and fresh. Dayoff Express is my go-to.”</p>
+          <div class="flex items-center gap-3 mt-4">
+            <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center"><i class="fas fa-user text-orange-600"></i></div>
+            <div><strong>Rafiq Ahmed</strong><div class="text-xs text-gray-500" data-i18n="testimonial1_location">Gulshan, Dhaka</div></div>
+          </div>
+        </div>
+        <div class="review-card-snap bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+          <div class="flex text-yellow-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p class="text-gray-600 italic" data-i18n="testimonial2_text">“Amazing taste and quick delivery. The lunch subscription saved my busy workdays. Highly recommend!”</p>
+          <div class="flex items-center gap-3 mt-4">
+            <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center"><i class="fas fa-user text-orange-600"></i></div>
+            <div><strong>Nusrat Jahan</strong><div class="text-xs text-gray-500" data-i18n="testimonial2_location">Uttara, Dhaka</div></div>
+          </div>
+        </div>
+        <div class="review-card-snap bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+          <div class="flex text-yellow-400 mb-3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="text-gray-600 italic" data-i18n="testimonial3_text">“Perfect spot for quick bites and team lunches. Their crispy chicken burger is addictive!”</p>
+          <div class="flex items-center gap-3 mt-4">
+            <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center"><i class="fas fa-user text-orange-600"></i></div>
+            <div><strong>Tanvir Hossain</strong><div class="text-xs text-gray-500" data-i18n="testimonial3_location">Banani, Dhaka</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branch / Location info -->
+  <section id="contact" class="py-12 bg-orange-50">
+    <div class="container mx-auto px-4 text-center">
+      <i class="fas fa-store text-4xl text-orange-500 mb-3"></i>
+      <h3 class="text-2xl font-bold" data-i18n="branch_title">📍 Two Convenient Outlets in Dhaka</h3>
+      <div class="flex flex-wrap justify-center gap-8 mt-4">
+        <div class="bg-white rounded-2xl px-6 py-4 shadow-md flex items-center gap-3">
+          <i class="fas fa-location-dot text-orange-500 text-2xl"></i>
+          <div class="text-left">
+            <p class="font-bold text-lg" data-i18n="branch_banglamotor">Banglamotor</p>
+            <p class="text-gray-600 text-sm" data-i18n="branch_banglamotor_addr">Opposite Dhaka Club, VIP Road</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl px-6 py-4 shadow-md flex items-center gap-3">
+          <i class="fas fa-location-dot text-orange-500 text-2xl"></i>
+          <div class="text-left">
+            <p class="font-bold text-lg" data-i18n="branch_panthopath">Panthopath</p>
+            <p class="text-gray-600 text-sm" data-i18n="branch_panthopath_addr">Green Supermarket, Level 1</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 mt-6">
+        <div class="bg-white rounded-full px-5 py-2 shadow flex items-center gap-2"><i class="fas fa-motorcycle text-orange-500"></i> <span data-i18n="free_delivery">Free delivery within 4km</span></div>
+        <div class="bg-white rounded-full px-5 py-2 shadow flex items-center gap-2"><i class="far fa-clock"></i> <span data-i18n="open_till">Open till 11 PM</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    DayoffApp.startHome();
+  </script>
+</body>
+</html>

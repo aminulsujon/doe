@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search | Dayoff Express</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-grow w-full">
+    <div id="page-hero"></div>
+    <section class="pb-16">
+      <div class="container mx-auto px-4">
+        <form id="search-form" class="doe-surface p-4 md:p-6 mb-8 space-y-4 md:space-y-0 md:flex md:flex-wrap md:items-end gap-4">
+          <div class="flex-grow w-full md:min-w-[200px]">
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="sq">Search</label>
+            <input type="text" name="q" id="sq" class="w-full border border-orange-200 rounded-xl px-3 py-2 focus:ring-2 focus:ring-orange-400 outline-none" placeholder="Burger, rice…" />
+          </div>
+          <div class="w-full md:w-48">
+            <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="filter_category">Category</label>
+            <select name="cat" id="scat" class="w-full border border-orange-200 rounded-xl px-3 py-2 focus:ring-2 focus:ring-orange-400 outline-none bg-white">
+              <option value="" data-i18n="filter_all">All</option>
+            </select>
+          </div>
+          <div class="w-full md:w-40">
+            <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="filter_max_price">Max price</label>
+            <input type="number" name="max" id="smax" min="0" step="10" class="w-full border border-orange-200 rounded-xl px-3 py-2 focus:ring-2 focus:ring-orange-400 outline-none" />
+          </div>
+          <button type="submit" class="btn-gradient-primary text-white px-8 py-2 rounded-full font-semibold w-full md:w-auto" data-i18n="nav_search">Search</button>
+        </form>
+        <p id="result-count" class="text-sm text-gray-600 mb-4"></p>
+        <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <p id="empty-search" class="hidden text-center text-gray-500 py-12" data-i18n="no_results">No products match your filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    DayoffApp.startBrowse('search');
+    DayoffApp.injectPageHero('page_search_title', 'page_search_sub');
+
+    const sel = document.getElementById('scat');
+    window.DAYOFF_CATEGORY_META.forEach((c) => {
+      const lbl = window.DAYOFF_PRODUCTS.find((p) => p.category === c.slug);
+      const opt = document.createElement('option');
+      opt.value = c.slug;
+      opt.textContent = lbl ? lbl.categoryLabel : c.slug;
+      sel.appendChild(opt);
+    });
+    DayoffI18n.applyLanguage(DayoffI18n.getLang());
+
+    const params = new URLSearchParams(window.location.search);
+    const sq = document.getElementById('sq');
+    const smax = document.getElementById('smax');
+    if (params.get('q')) sq.value = params.get('q');
+    if (params.get('cat')) sel.value = params.get('cat');
+    if (params.get('max')) smax.value = params.get('max');
+
+    const countEl = document.getElementById('result-count');
+    const emptyEl = document.getElementById('empty-search');
+
+    function render() {
+      const list = window.DayoffProducts.filter({
+        q: sq.value,
+        category: sel.value || undefined,
+        maxPrice: smax.value ? Number(smax.value) : null,
+      });
+      countEl.textContent = list.length + ' ' + DayoffI18n.t('results_count');
+      if (!list.length) {
+        document.getElementById('product-grid').innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        DayoffI18n.applyLanguage(DayoffI18n.getLang());
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      DayoffApp.renderProducts('#product-grid', list);
+    }
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = new URLSearchParams();
+      if (sq.value.trim()) q.set('q', sq.value.trim());
+      if (sel.value) q.set('cat', sel.value);
+      if (smax.value) q.set('max', smax.value);
+      const qs = q.toString();
+      window.history.replaceState({}, '', qs ? 'search.html?' + qs : 'search.html');
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

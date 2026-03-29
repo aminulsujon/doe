@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Dayoff Express</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-grow w-full">
+    <div id="page-hero"></div>
+    <section class="pb-16">
+      <div class="container mx-auto px-4 max-w-3xl">
+        <div id="cart-empty" class="hidden doe-surface p-10 text-center">
+          <p class="text-gray-600 mb-6" data-i18n="empty_cart">Your cart is empty.</p>
+          <a href="categories.html" class="btn-gradient-primary inline-block text-white px-8 py-3 rounded-full font-bold" data-i18n="browse_menu">Browse menu</a>
+        </div>
+        <div id="cart-filled" class="space-y-4">
+          <div id="cart-lines"></div>
+          <div class="doe-surface p-6 space-y-2">
+            <div class="flex justify-between"><span data-i18n="subtotal">Subtotal</span><span id="cart-sub">৳0</span></div>
+            <div class="flex justify-between text-sm text-gray-600"><span data-i18n="delivery_fee">Delivery fee</span><span id="cart-del">৳0</span></div>
+            <div class="flex justify-between font-bold text-lg pt-2 border-t border-orange-100"><span data-i18n="total">Total</span><span id="cart-tot">৳0</span></div>
+            <p class="text-xs text-gray-500" data-i18n="hero_free_delivery">Free delivery above ৳399</p>
+            <a href="checkout.html" id="checkout-btn" class="mt-4 block text-center btn-gradient-primary text-white py-3 rounded-full font-bold" data-i18n="proceed_checkout">Checkout</a>
+            <a href="categories.html" class="block text-center text-orange-600 font-medium py-2" data-i18n="continue_shopping">Continue shopping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    DayoffApp.startBrowse('cart');
+    DayoffApp.injectPageHero('page_cart_title', 'page_cart_sub');
+
+    const THRESHOLD = 399;
+    const DELIVERY = 40;
+
+    function money(n) {
+      return '৳' + (Math.round(n * 100) / 100);
+    }
+
+    function render() {
+      const items = window.DayoffCart.getItems();
+      const empty = document.getElementById('cart-empty');
+      const filled = document.getElementById('cart-filled');
+      const lines = document.getElementById('cart-lines');
+      if (!items.length) {
+        empty.classList.remove('hidden');
+        filled.classList.add('hidden');
+        DayoffI18n.applyLanguage(DayoffI18n.getLang());
+        return;
+      }
+      empty.classList.add('hidden');
+      filled.classList.remove('hidden');
+      lines.innerHTML = items
+        .map(
+          (i) =>
+            `<div class="doe-surface p-4 flex gap-4 flex-wrap items-center">
+          <img src="${i.image.replace(/"/g, '&quot;')}" alt="" class="w-20 h-20 object-cover rounded-xl bg-orange-50">
+          <div class="flex-grow min-w-[160px]">
+            <a href="product.html?id=${encodeURIComponent(i.id)}" class="font-bold text-gray-900 hover:text-orange-600">${escapeHtml(i.name)}</a>
+            <p class="text-orange-600 font-semibold">${money(i.price)} <span class="text-gray-500 text-sm font-normal">× ${i.qty}</span></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-sm text-gray-600" data-i18n="qty">Qty</label>
+            <input type="number" min="1" value="${i.qty}" data-line-id="${escapeHtml(i.id)}" class="cart-qty w-16 border border-orange-200 rounded-lg px-2 py-1" />
+          </div>
+          <button type="button" data-remove="${escapeHtml(i.id)}" class="text-red-600 text-sm font-medium hover:underline" data-i18n="remove">Remove</button>
+        </div>`
+        )
+        .join('');
+      DayoffI18n.applyLanguage(DayoffI18n.getLang());
+
+      const sub = window.DayoffCart.getSubtotal();
+      const delivery = sub >= THRESHOLD || sub === 0 ? 0 : DELIVERY;
+      document.getElementById('cart-sub').textContent = money(sub);
+      document.getElementById('cart-del').textContent = money(delivery);
+      document.getElementById('cart-tot').textContent = money(sub + delivery);
+
+      lines.querySelectorAll('.cart-qty').forEach((inp) => {
+        inp.addEventListener('change', () => {
+          window.DayoffCart.setQty(inp.getAttribute('data-line-id'), inp.value);
+          render();
+        });
+      });
+      lines.querySelectorAll('[data-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.DayoffCart.remove(btn.getAttribute('data-remove'));
+          render();
+        });
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.DayoffCart.onChange(() => render());
+    render();
+  </script>
+</body>
+</html>
